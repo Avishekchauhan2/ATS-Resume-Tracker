@@ -1,66 +1,251 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
 
-<title>Upload Resume</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>ATS Resume Upload</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+            background:#f4f7fc;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        .navbar-custom{
+            background:white;
+            box-shadow:0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .upload-wrapper{
+            max-width:850px;
+            margin:50px auto;
+        }
+
+        .upload-card{
+            border:none;
+            border-radius:25px;
+            overflow:hidden;
+            box-shadow:0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .card-header-custom{
+            background:linear-gradient(135deg,#0d6efd,#4f46e5);
+            color:white;
+            padding:40px;
+            text-align:center;
+        }
+
+        .card-header-custom h2{
+            font-weight:700;
+            margin-bottom:10px;
+        }
+
+        .card-header-custom p{
+            margin:0;
+            opacity:0.9;
+        }
+
+        .card-body{
+            padding:35px;
+        }
+
+        .form-label{
+            font-weight:600;
+            color:#334155;
+        }
+
+        .form-control{
+            border-radius:12px;
+            padding:12px;
+            border:1px solid #dbe3ef;
+        }
+
+        .form-control:focus{
+            box-shadow:none;
+            border-color:#0d6efd;
+        }
+
+        .upload-box{
+            border:2px dashed #0d6efd;
+            border-radius:15px;
+            padding:35px;
+            text-align:center;
+            background:#f8fbff;
+        }
+
+        .upload-box i{
+            font-size:60px;
+            color:#0d6efd;
+        }
+
+        .upload-box h5{
+            margin-top:15px;
+            font-weight:600;
+        }
+
+        .btn-analyze{
+            height:55px;
+            font-size:18px;
+            font-weight:600;
+            border-radius:12px;
+        }
+
+        .tips-box{
+            background:#eef4ff;
+            border-left:5px solid #0d6efd;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:25px;
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<div class="container mt-5">
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
 
-<h2>Upload Resume</h2>
+        <div class="container">
 
-<form action="/upload_resume" method="POST" enctype="multipart/form-data">
+            <a class="navbar-brand fw-bold" href="/">
+                📄 ATS Resume Tracking System
+            </a>
 
-<div class="mb-3">
+            <div>
 
-<label>Name</label>
+                <a href="/" class="btn btn-outline-primary me-2">
+                    Home
+                </a>
 
-<input
-type="text"
-name="name"
-class="form-control"
-required>
+                <a href="/dashboard" class="btn btn-primary">
+                    Dashboard
+                </a>
 
-</div>
+            </div>
 
-<div class="mb-3">
+        </div>
 
-<label>Job Description</label>
+    </nav>
 
-<textarea
-name="jd"
-class="form-control"
-rows="6"
-placeholder="Paste Job Description Here..."
-required>
-</textarea>
+    <div class="container">
 
-</div>
+        <div class="upload-wrapper">
 
-<div class="mb-3">
+            <div class="card upload-card">
 
-<label>Select Resume</label>
+                <div class="card-header-custom">
 
-<input
-type="file"
-name="resume"
-class="form-control"
-required>
+                    <h2>
+                        Upload Candidate Resume
+                    </h2>
 
-</div>
+                    <p>
+                        Analyze resumes, calculate ATS score and match candidates with Job Description
+                    </p>
 
-<button class="btn btn-primary">
-Upload
-</button>
+                </div>
 
-</form>
+                <div class="card-body">
 
-</div>
+                    <div class="tips-box">
+
+                        <strong>💡 Tip:</strong>
+                        Paste a complete Job Description to improve ATS Score and JD Match accuracy.
+
+                    </div>
+
+                    <form
+                        action="/upload_resume"
+                        method="POST"
+                        enctype="multipart/form-data">
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Candidate Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                placeholder="Enter candidate name"
+                                required>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Job Description
+                            </label>
+
+                            <textarea
+                                name="jd"
+                                rows="7"
+                                class="form-control"
+                                placeholder="Paste Job Description here..."
+                                required></textarea>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Resume Upload
+                            </label>
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-cloud-arrow-up"></i>
+
+                                <h5>
+                                    Upload Resume File
+                                </h5>
+
+                                <p class="text-muted">
+                                    Supported formats: PDF, DOCX
+                                </p>
+
+                                <input
+                                    type="file"
+                                    name="resume"
+                                    class="form-control mt-3"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-analyze w-100">
+
+                            <i class="bi bi-search"></i>
+                            Analyze Resume
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>

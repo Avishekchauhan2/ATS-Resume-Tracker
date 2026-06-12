@@ -29,3 +29,8 @@ DESC candidates;
 
 DESCRIBE candidates;
 
+ALTER TABLE candidates
+ADD status VARCHAR(50) DEFAULT 'Applied';
+
+ALTER TABLE candidates
+ADD status VARCHAR(50) DEFAULT 'Applied';

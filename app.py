@@ -131,6 +131,29 @@ def logout():
     session.pop("admin", None)
     return redirect("/login")
 
+@app.route("/update_status/<int:id>", methods=["POST"])
+def update_status(id):
+
+    status = request.form["status"]
+
+    con = get_connection()
+    cur = con.cursor()
+
+    cur.execute(
+        """
+        UPDATE candidates
+        SET status=%s
+        WHERE id=%s
+        """,
+        (status, id)
+    )
+
+    con.commit()
+
+    cur.close()
+    con.close()
+
+    return redirect("/dashboard")
 
 @app.route("/dashboard")
 def dashboard():
